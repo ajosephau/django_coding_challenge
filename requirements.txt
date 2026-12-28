@@ -15,5 +15,5 @@ pre-commit==4.7.0
 mypy==2.5.0
 pyannotate==1.2.0
 pytest-annotate
-types_python_dateutil==2.9.0.20261218
+types_python_dateutil==2.9.0.20261223
 django-stubs==6.0.9
