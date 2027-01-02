@@ -125,7 +125,7 @@ def import_people_json(
 
                 company = Company.objects.get(index=(company_id - 1))
 
-                person = Person.objects.create(  # type: ignore
+                person = Person.objects.create(
                     index=index,
                     name=name,
                     id=id,
@@ -149,8 +149,8 @@ def import_people_json(
                 # create tags links
                 for tag in tags:
                     tag_obj, created = Tag.objects.get_or_create(name=tag)
-                    person.tags.add(tag_obj)  # type: ignore
-                    person.save()  # type: ignore
+                    person.tags.add(tag_obj)
+                    person.save()
 
                 # create food links
                 for food in favouriteFood:
@@ -163,17 +163,17 @@ def import_people_json(
                             f"Cannot classify {food} as {Food.TYPE_CHOICES}"
                         )
                     food_obj, created = Food.objects.get_or_create(name=food, type=type)
-                    person.favourite_foods.add(food_obj)  # type: ignore
-                    person.save()  # type: ignore
+                    person.favourite_foods.add(food_obj)
+                    person.save()
 
                 num_people_created += 1
 
     # populate friends link now that all people are saved.
     for person_index in friend_dict.keys():
-        person = Person.objects.get(index=person_index)  # type: ignore
+        person = Person.objects.get(index=person_index)
         for friend_index in friend_dict[person_index]:
             friend = Person.objects.get(index=friend_index["index"])
-            person.friends.add(friend)  # type: ignore
-            person.save()  # type: ignore
+            person.friends.add(friend)
+            person.save()
 
     return issue_list, num_people_created
